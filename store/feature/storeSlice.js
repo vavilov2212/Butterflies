@@ -196,7 +196,7 @@ export const account_full_details = createAsyncThunk(
   'store/account_full_details',
 
   async ({ id, authKey }, thunkAPI) => {
-    
+
     try {
       const response = await axios.get(`/api/a/${id}`);
       const { data } = await response;

@@ -105,12 +105,12 @@ const OrderSuccess = () => {
         </p>
       </div>
       <div className="flex flex-col xs:flex-row  justify-between items-center">
-        <Link href="/" passHref={true}>
+        <Link href="/" passHref={true} legacyBehavior>
           <button className="bg-primary mt-8 px-4 py-2 rounded text-base text-white font-medium ">
             Back To Home
           </button>
         </Link>
-        <Link href="/orders?page=1" passHref={true}>
+        <Link href="/orders?page=1" passHref={true} legacyBehavior>
           <button className="bg-primary mt-8 px-4 py-2 rounded text-base text-white font-medium ">
             Go To Orders
           </button>

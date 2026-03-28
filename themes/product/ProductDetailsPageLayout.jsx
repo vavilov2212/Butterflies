@@ -71,7 +71,7 @@ const ProductDetailsPageLayout = ({ pageTitle, pageDescription }) => {
           authKey: auth_key,
           params: {
             type: 'listings',
-            id: listing_details.id,
+            id: listing_details?.id,
             page: 1,
           },
         })
@@ -152,7 +152,7 @@ const ProductDetailsPageLayout = ({ pageTitle, pageDescription }) => {
         authKey: auth_key,
         params: {
           type: 'listings',
-          id: listing_details.id,
+          id: listing_details?.id,
           page: Number(data.selected) + 1,
           per_page: 30,
         },
@@ -165,32 +165,32 @@ const ProductDetailsPageLayout = ({ pageTitle, pageDescription }) => {
       {listing_details && (
         <Head>
           <title>
-            {listing_details.meta_title
-              ? listing_details.meta_title
-              : listing_details.title}
+            {listing_details?.meta_title
+              ? listing_details?.meta_title
+              : listing_details?.title}
           </title>
           <meta
             name="description"
             content={
-              listing_details.meta_description
-                ? listing_details.meta_description
-                : listing_details.description
+              listing_details?.meta_description
+                ? listing_details?.meta_description
+                : listing_details?.description
             }
           />
           <meta
             name="keywords"
             content={
-              listing_details.meta_keyword
-                ? listing_details.meta_keyword
-                : listing_details.title
+              listing_details?.meta_keyword
+                ? listing_details?.meta_keyword
+                : listing_details?.title
             }
           />
           <meta
             property="og:title"
             content={
-              listing_details.meta_title
-                ? listing_details.meta_title
-                : listing_details.title
+              listing_details?.meta_title
+                ? listing_details?.meta_title
+                : listing_details?.title
             }
             key="title"
           />
@@ -223,7 +223,7 @@ const ProductDetailsPageLayout = ({ pageTitle, pageDescription }) => {
               { name: 'Categories', link: '/lc' },
               {
                 name: listing_details?.categories[0].name,
-                link: `/lc/${listing_details?.categories[0].name}?category_id=${listing_details.category_id[0]}&page=1`,
+                link: `/lc/${listing_details?.categories[0].name}?category_id=${listing_details?.category_id[0]}&page=1`,
               },
               {
                 name: listing_details?.title,
@@ -255,7 +255,7 @@ const ProductDetailsPageLayout = ({ pageTitle, pageDescription }) => {
           {listing_details?.variants?.length > 0 && (
             <div className="mt-6">
               <Variants
-                variants={listing_details.variants}
+                variants={listing_details?.variants}
                 setSelectedVariant={setSelectedVariant}
                 selectedVariant={selectedVariant}
                 listing_details={listing_details}
@@ -295,7 +295,7 @@ const ProductDetailsPageLayout = ({ pageTitle, pageDescription }) => {
             </div>
           )}
 
-          {Object.keys(rating_data)?.length > 0 && (
+          {rating_data && Object.keys(rating_data)?.length > 0 && (
             <div className="mt-6">
               <RatingBox rating_data={rating_data} />
             </div>

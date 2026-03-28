@@ -39,19 +39,19 @@ const EventButtons = ({
           className="  w-[95%]  h-[52px] bg-primary rounded-lg flex justify-center items-center "
           onClick={() => {
             login
-              ? listing_details.variants.length > 0
+              ? listing_details?.variants.length > 0
                 ? selectedVariant == null
                   ? (setShowError(true), setError_message('Select one ticket'))
                   : router.push({
                       pathname: '/checkout',
                       query: {
-                        event_id: listing_details.id,
+                        event_id: listing_details?.id,
                         variant_id: selectedVariant,
                       },
                     })
                 : router.push({
                     pathname: '/checkout',
-                    query: { event_id: listing_details.id },
+                    query: { event_id: listing_details?.id },
                   })
               : router.push(`/sign-in?to=${router.asPath}`);
           }}

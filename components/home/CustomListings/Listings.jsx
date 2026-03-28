@@ -64,48 +64,48 @@ const Listings = ({ products }) => {
             query: { page: 1 },
           }}
           passHref
-        >
-          <a className=" block text-base text-primary font-semibold cursor-pointer">
+          className=" block text-base text-primary font-semibold cursor-pointer">
+          
             View All
-          </a>
+          
         </Link>
       </div>
       <div className="grid  sm:grid-cols-2 gap-5 mt-5">
         {products?.listings?.map((item, index) => {
           return (
-            <Link
+            (<Link
               href={
                 item.slug
                   ? `/l/${item.slug}`
                   : `/l/${item.id}-${item.title.replace(/\W/g, '-')}`
               }
               key={index}
-            >
-              <a className="  w-full   px-4  mb-1 flex  items-center justify-start border border-transparent hover:border-gray-300  rounded-lg p-4 cursor-pointer">
-                <img
-                  src={
-                    item.images.lenth > 0 && getThumbnailImage(item.images[0])
-                  }
-                  alt="image"
-                  className=" w-16 h-16 "
-                />
-                <div className="pl-7 ">
-                  <h4 className="truncate text-sm font-semibold">
-                    {item.title.length > 18
-                      ? item.title.substring(0, 18) + '..'
-                      : item.title}
-                  </h4>
-                  {TYPE_CONSTANT.MARKETPLACE_FLAVOURS === 1 && (
-                    <p className=" mt-2 mb-0 text-second text-sm truncate text-primary">
-                      By{' '}
-                      {item?.account?.name.length > 20
-                        ? item?.account?.name.substring(0, 18) + '..'
-                        : item?.account?.name}
-                    </p>
-                  )}
-                </div>
-              </a>
-            </Link>
+              className="  w-full   px-4  mb-1 flex  items-center justify-start border border-transparent hover:border-gray-300  rounded-lg p-4 cursor-pointer">
+
+              <img
+                src={
+                  item.images.lenth > 0 && getThumbnailImage(item.images[0])
+                }
+                alt="image"
+                className=" w-16 h-16 "
+              />
+              <div className="pl-7 ">
+                <h4 className="truncate text-sm font-semibold">
+                  {item.title.length > 18
+                    ? item.title.substring(0, 18) + '..'
+                    : item.title}
+                </h4>
+                {TYPE_CONSTANT.MARKETPLACE_FLAVOURS === 1 && (
+                  <p className=" mt-2 mb-0 text-second text-sm truncate text-primary">
+                    By{' '}
+                    {item?.account?.name.length > 20
+                      ? item?.account?.name.substring(0, 18) + '..'
+                      : item?.account?.name}
+                  </p>
+                )}
+              </div>
+
+            </Link>)
           );
         })}
       </div>

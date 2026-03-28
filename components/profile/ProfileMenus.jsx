@@ -44,7 +44,7 @@ const ProfileMenus = () => {
 
       <div className={isAccountOpen ? 'hidden' : 'block'}>
         <div className=" border-b border-[#EBECEF] py-4">
-          <Link href="/orders?page=1" passHref={true}>
+          <Link href="/orders?page=1" passHref={true} legacyBehavior>
             <button className=" text-base text-[#4F4F4F] font-medium">
               My Orders
             </button>
@@ -52,7 +52,7 @@ const ProfileMenus = () => {
         </div>
         {MARKETPLACE_MODULES === 1 && (
           <div className=" border-b border-[#EBECEF] py-4">
-            <Link href="/checkout" passHref={true}>
+            <Link href="/checkout" passHref={true} legacyBehavior>
               <button className=" text-base text-[#4F4F4F] font-medium">
                 My Cart
               </button>
@@ -77,7 +77,7 @@ const ProfileMenus = () => {
         </div>
         {general_configs?.invite_friends_collection_enabled && (
           <div className=" border-b border-[#EBECEF] py-4">
-            <Link href="/invite" passHref={true}>
+            <Link href="/invite" passHref={true} legacyBehavior>
               <button className=" text-base text-[#4F4F4F] font-medium">
                 Invite Friend
               </button>
@@ -98,7 +98,7 @@ const ProfileMenus = () => {
       </div>
       <div className={!isAccountOpen ? 'hidden' : 'block'}>
         <div className=" border-b border-[#EBECEF] py-4">
-          <Link href="/a/my-store?page=1" passHref={true}>
+          <Link href="/a/my-store?page=1" passHref={true} legacyBehavior>
             <button className=" text-base text-[#4F4F4F] font-medium">
               My Account
             </button>
@@ -120,7 +120,7 @@ const ProfileMenus = () => {
 
         {my_stores?.length > 0 && (
           <div className=" border-b border-[#EBECEF] py-4">
-            <Link href="/payout" passHref={true}>
+            <Link href="/payout" passHref={true} legacyBehavior>
               <button className=" text-base text-[#4F4F4F] font-medium">
                 Payments
               </button>
@@ -145,7 +145,7 @@ const ProfileMenus = () => {
         </div>
         {general_configs?.invite_friends_collection_enabled && (
           <div className=" border-b border-[#EBECEF] py-4">
-            <Link href="/invite" passHref={true}>
+            <Link href="/invite" passHref={true} legacyBehavior>
               <button className=" text-base text-[#4F4F4F] font-medium">
                 Invite Friend
               </button>

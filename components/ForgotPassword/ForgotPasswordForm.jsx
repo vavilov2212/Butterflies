@@ -149,7 +149,7 @@ const ForgotPasswordForm = ({ general_configs }) => {
               router.query.to ? `/sign-in?to=${router.query.to}` : '/sign-in'
             }
             passHref
-          >
+            legacyBehavior>
             <button className=" w-full md:w-96 h-6 flex justify-center items-center bg-transparent   text-white  font-medium text-base  xs:text-xl">
               Already have an account?
               <span className="font-semibold ml-2">Login</span>

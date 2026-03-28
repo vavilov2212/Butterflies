@@ -30,7 +30,7 @@ const ProductButtons = ({
     if (isBuyNow) {
       const cartData = {
         cart: {
-          listing_id: listing_details.id,
+          listing_id: listing_details?.id,
           quantity: 1,
         },
       };
@@ -45,7 +45,7 @@ const ProductButtons = ({
     } else {
       const cartData = {
         cart: {
-          listing_id: listing_details.id,
+          listing_id: listing_details?.id,
           quantity: 1,
         },
       };
@@ -78,9 +78,9 @@ const ProductButtons = ({
           className="   w-[45%]  h-[44px] md:h-[52px]  flex justify-center items-center border border-primary rounded-lg box-border  "
           onClick={() =>
             login
-              ? listing_details.in_cart
+              ? listing_details?.in_cart
                 ? router.push('/checkout')
-                : listing_details.variants.length > 0
+                : listing_details?.variants.length > 0
                 ? selectedVariant === null
                   ? (setShowError(true), setError_message('Select one Variant'))
                   : add_to_Cart(false)
@@ -97,7 +97,7 @@ const ProductButtons = ({
           // onClick={add_to_Cart}
           onClick={() =>
             login
-              ? listing_details.variants.length > 0
+              ? listing_details?.variants.length > 0
                 ? selectedVariant === null
                   ? (setShowError(true), setError_message('Select one Variant'))
                   : add_to_Cart(true)

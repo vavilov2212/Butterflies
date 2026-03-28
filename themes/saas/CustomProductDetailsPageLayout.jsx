@@ -154,7 +154,7 @@ const CustomProductDetailsPageLayout = ({ pageTitle, pageDescription }) => {
               { name: 'Categories', link: '/lc' },
               {
                 name: listing_details?.categories[0].name,
-                link: `/lc/${listing_details?.categories[0].name}?category_id=${listing_details.category_id[0]}&page=1`,
+                link: `/lc/${listing_details?.categories[0].name}?category_id=${listing_details?.category_id[0]}&page=1`,
               },
               {
                 name: listing_details?.title,
@@ -186,7 +186,7 @@ const CustomProductDetailsPageLayout = ({ pageTitle, pageDescription }) => {
           {listing_details?.variants?.length > 0 && (
             <div className="mt-6">
               <Variants
-                variants={listing_details.variants}
+                variants={listing_details?.variants}
                 setSelectedVariant={setSelectedVariant}
                 selectedVariant={selectedVariant}
               />

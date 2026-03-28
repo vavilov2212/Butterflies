@@ -18,21 +18,19 @@ const CustomProductButton = ({ attributes }) => {
   const router = useRouter();
   const link = attributes?.filter((it) => it.name === 'External Link');
  
-  return (
-    link?.length > 0 && (
-      <>
-        <div className=" w-full flex justify-center items-center">
-          <Link href={link[0].values[0]}>
-            <a
-              className=" w-full text-center py-3 px-10 bg-primary rounded-lg text-white"
-              target="_blank"
-            >
-              Install
-            </a>
-          </Link>
-        </div>
-      </>
-    )
+  return link?.length > 0 && (
+    <>
+      <div className=" w-full flex justify-center items-center">
+        <Link
+          href={link[0].values[0]}
+          className=" w-full text-center py-3 px-10 bg-primary rounded-lg text-white"
+          target="_blank">
+          
+            Install
+          
+        </Link>
+      </div>
+    </>
   );
 };
 

@@ -55,10 +55,10 @@ const StoresForFollow2 = ({ stores }) => {
             query: { page: 1 },
           }}
           passHref
-        >
-          <a className=" block text-base text-primary font-semibold cursor-pointer">
+          className=" block text-base text-primary font-semibold cursor-pointer">
+          
             View All
-          </a>
+          
         </Link>
       </div>
       <div className=" mt-4 flex  justify-start ">

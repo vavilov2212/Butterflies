@@ -41,7 +41,7 @@ const ReviewBox = ({listing_details, rating_data, reviews, review_page }) => {
           id: id,
         })
         .then((res) => {
-           
+
             dispatch(
               listingDetails({
                 id: router?.query.id,
@@ -53,13 +53,13 @@ const ReviewBox = ({listing_details, rating_data, reviews, review_page }) => {
                 authKey: auth_key,
                 params: {
                   type: 'listings',
-                  id: listing_details.id,
+                  id: listing_details?.id,
                   page: review_page,
                   per_page: 30,
                 },
               })
             );
-         
+
         })
         .catch((error) => {
           alert(error.response.data.message);

@@ -16,7 +16,6 @@ import PopUp from '../../Shared/PopUp/PopUp';
 import OutsideClickHandler from 'react-outside-click-handler';
 import { create_store_click } from './createButton';
 import { useRouter } from 'next/dist/client/router';
-import { route } from 'next/dist/server/router';
 import Markdown_Editor from '../../Shared/MarkdownEditor';
 
 const CreateStoreForm = ({ accounts_configs }) => {
@@ -27,7 +26,7 @@ const CreateStoreForm = ({ accounts_configs }) => {
   const [coordinates, setCoordinates] = useState(null);
   const [category, setCategory] = useState(null);
   const [attributeData, setAttributeData] = useState(null);
-  const [description, setDescription] = useState(" ");
+  const [description, setDescription] = useState(' ');
 
   const [showError, setShowError] = useState(false);
   const [error_message, setError_message] = useState('');

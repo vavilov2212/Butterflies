@@ -23,10 +23,10 @@ const EventOrderSummary = ({ listing_details, quantity }) => {
               <img
                 src={
                   !variant_id
-                    ? getThumbnailImage(listing_details.images[0])
+                    ? getThumbnailImage(listing_details?.images?.[0])
                     : selecte_varient_details[0].images.length > 0
                     ? getThumbnailImage(selecte_varient_details[0].images[0])
-                    : getThumbnailImage(listing_details.images[0])
+                    : getThumbnailImage(listing_details?.images?.[0])
                 }
                 alt="Order Items"
                 className="w-[100px] h-full  object-fill"
@@ -37,13 +37,13 @@ const EventOrderSummary = ({ listing_details, quantity }) => {
             <div>
               <p className=" text-base  font-semibold text-black">
                 {!variant_id
-                  ? listing_details.title
+                  ? listing_details?.title
                   : selecte_varient_details[0].title}
               </p>
             </div>
             <div>
               <p className=" text-base  font-medium text-default_gray ">
-                {listing_details.location.country}
+                {listing_details?.location.country}
               </p>
               <p className=" text-base  font-medium text-default_gray ">
                 <span>Quantity :</span> <span>{quantity}</span>{' '}
@@ -59,7 +59,7 @@ const EventOrderSummary = ({ listing_details, quantity }) => {
             <span className="ml-2">X</span>
             <span className="ml-2">
               {!variant_id
-                ? listing_details.title
+                ? listing_details?.title
                 : selecte_varient_details[0].title}
             </span>
           </p>
@@ -71,12 +71,12 @@ const EventOrderSummary = ({ listing_details, quantity }) => {
           <span className=" flex flex-wrap items-center">
             <span className="text-sm leading-6 font-medium text-default_gray mr-2">
               {!variant_id
-                ? listing_details.list_price.currency
+                ? listing_details?.list_price.currency
                 : selecte_varient_details[0].list_price?.currency}
             </span>
             <span className="text-base leading-6 font-semibold text-gray-600">
               {!variant_id
-                ? Number(listing_details.list_price.amount * quantity).toFixed(
+                ? Number(listing_details?.list_price.amount * quantity).toFixed(
                     2
                   )
                 : Number(
@@ -90,7 +90,7 @@ const EventOrderSummary = ({ listing_details, quantity }) => {
           <span className=" flex flex-wrap items-center">
             <span className="text-base leading-6 font-semibold text-gray-600">
               {!variant_id
-                ? listing_details.offer_percent
+                ? listing_details?.offer_percent
                 : selecte_varient_details[0].offer_percent}
               %
             </span>
@@ -101,13 +101,13 @@ const EventOrderSummary = ({ listing_details, quantity }) => {
           <span className=" flex flex-wrap items-center">
             <span className="text-sm leading-6 font-medium text-default_gray mr-2">
               {!variant_id
-                ? listing_details.offer_price?.currency
+                ? listing_details?.offer_price?.currency
                 : selecte_varient_details[0].offer_price?.currency}
             </span>
             <span className="text-xl leading-6 font-semibold text-black">
               {!variant_id
                 ? Number(
-                    listing_details.offer_price?.amount * quantity
+                    listing_details?.offer_price?.amount * quantity
                   ).toFixed(2)
                 : Number(
                     selecte_varient_details[0].offer_price?.amount * quantity

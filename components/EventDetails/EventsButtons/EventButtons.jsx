@@ -25,7 +25,7 @@ const EventButtons = ({ listing_details, selectedVariant }) => {
     if (check_login(router)) {
       const cartData = {
         cart: {
-          listing_id: listing_details.id,
+          listing_id: listing_details?.id,
           quantity: 1,
         },
       };
@@ -86,19 +86,19 @@ const EventButtons = ({ listing_details, selectedVariant }) => {
         className="  w-[95%]  h-[52px] bg-primary rounded-lg flex justify-center items-center "
         // onClick={add_to_Cart}
         onClick={() =>
-          check_login(router) && listing_details.variants.length > 0
+          check_login(router) && listing_details?.variants.length > 0
             ? selectedVariant === null
               ? (setShowError(true), setError_message('Select one ticket'))
               : router.push({
                   pathname: '/checkout',
                   query: {
-                    event_id: listing_details.id,
+                    event_id: listing_details?.id,
                     variant_id: selectedVariant,
                   },
                 })
             : router.push({
                 pathname: '/checkout',
-                query: { event_id: listing_details.id },
+                query: { event_id: listing_details?.id },
               })
         }
       >

@@ -1,7 +1,7 @@
 export var TYPE_CONSTANT = {
   MARKETPLACE_MODULES: '',
   MARKETPLACE_FLAVOURS: '',
-  THEME: '',
+  THEME: '3',
   AUTH_KEY: '',
   META_TITLE: '',
   META_DESCRIPTIONS: '',

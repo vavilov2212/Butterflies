@@ -63,39 +63,39 @@ const CustomEditProductForm = () => {
   // Use Effect functions
   useEffect(() => {
     if (my_account_listing_details) {
-      setTitle(my_account_listing_details.title);
-      setDescription(my_account_listing_details.description);
-      setPrice(Number(my_account_listing_details.list_price.amount));
+      setTitle(my_account_listing_details?.title);
+      setDescription(my_account_listing_details?.description);
+      setPrice(Number(my_account_listing_details?.list_price.amount));
       setShippingCharge(
-        Number(my_account_listing_details.shipping_charges.amount)
+        Number(my_account_listing_details?.shipping_charges.amount)
       );
-      setQuantity(Number(my_account_listing_details.stock));
-      setOfferPercent(Number(my_account_listing_details.offer_percent));
+      setQuantity(Number(my_account_listing_details?.stock));
+      setOfferPercent(Number(my_account_listing_details?.offer_percent));
       setImagePath(
-        my_account_listing_details.images.map((item, index) => {
+        my_account_listing_details?.images.map((item, index) => {
           return { id: index, path: item };
         })
       );
       setCoordinates({
-        latitude: my_account_listing_details.coordinates?.latitude,
-        longitude: my_account_listing_details.coordinates?.longitude,
+        latitude: my_account_listing_details?.coordinates?.latitude,
+        longitude: my_account_listing_details?.coordinates?.longitude,
       });
       setAddressSearchKey(
-        my_account_listing_details.location.formatted_address
+        my_account_listing_details?.location.formatted_address
       );
-      setSelectedCategory(my_account_listing_details.category_id[0]);
+      setSelectedCategory(my_account_listing_details?.category_id[0]);
       dispatch(
         accountAttribute({
           prams: {
-            category_id: my_account_listing_details.category_id[0],
+            category_id: my_account_listing_details?.category_id[0],
             type: 'listings',
           },
           authKey: auth_key,
         })
       );
-      if (my_account_listing_details.attributes.length > 0) {
+      if (my_account_listing_details?.attributes.length > 0) {
         setAttributeData(
-          my_account_listing_details.attributes.map((attr) => {
+          my_account_listing_details?.attributes.map((attr) => {
             if (attr.field_type === 1 || attr.field_type === 2) {
               return {
                 id: attr.id,
@@ -336,7 +336,7 @@ const CustomEditProductForm = () => {
                     mt-0
                     block
                     w-full
-                    px-0.5 
+                    px-0.5
                     border-0 border-b-2 border-gray-200 transition  duration-700
                     focus:ring-0 focus:border-primary
                   "
@@ -423,7 +423,7 @@ const CustomEditProductForm = () => {
                     mt-0
                     block
                     w-full
-                    px-0.5 
+                    px-0.5
                     border-0 border-b-2 border-gray-200 transition  duration-700
                     focus:ring-0 focus:border-primary
                   "
@@ -449,7 +449,7 @@ const CustomEditProductForm = () => {
                     mt-0
                     block
                     w-full
-                    px-0.5 
+                    px-0.5
                     border-0 border-b-2 border-gray-200 transition  duration-700
                     focus:ring-0 focus:border-primary
                   "
@@ -474,7 +474,7 @@ const CustomEditProductForm = () => {
                     mt-0
                     block
                     w-full
-                    px-0.5 
+                    px-0.5
                     border-0 border-b-2 border-gray-200 transition  duration-700
                     focus:ring-0 focus:border-primary
                   "

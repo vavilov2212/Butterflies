@@ -33,7 +33,7 @@ const Variants = ({
                 {item?.images?.length > 0 ? (
                   <Image src={item.images[0]} layout="fill" />
                 ) : (
-                  <Image src={listing_details.images[0]} layout="fill" />
+                  <Image src={listing_details?.images[0]} layout="fill" />
                 )}
               </div>
               <div className=" ml-3">

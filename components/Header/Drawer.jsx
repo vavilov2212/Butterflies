@@ -31,14 +31,16 @@ const Drawer = () => {
     <div>
       <div className="    left-0 right-0    flex-col  justify-center     mb-2">
         {logo && (
-          <Link href="/" passHref={true}>
-            <a className=" w-auto block px-2      cursor-pointer py-4">
-              <img
-                src={logo}
-                className="   h-[50px] object-contain"
-                alt="logo"
-              />
-            </a>
+          <Link
+            href="/"
+            passHref={true}
+            className=" w-auto block px-2      cursor-pointer py-4"
+            legacyBehavior>
+            <img
+              src={logo}
+              className="   h-[50px] object-contain"
+              alt="logo"
+            />
           </Link>
         )}
 
@@ -64,7 +66,7 @@ const Drawer = () => {
                   query,
                 }}
                 passHref={true}
-              >
+                legacyBehavior>
                 <div
                   className={[
                     'w-full h-12 flex   items-center     cursor-pointer  hover:bg-secondary mb-1',

@@ -1,19 +1,18 @@
 /* eslint-disable @typescript-eslint/no-var-requires */
-import { useRouter } from "next/dist/client/router";
-import { route } from "next/dist/server/router";
-import React from "react";
-import { useSelector } from "react-redux";
-import { useDispatch } from "react-redux";
-import { authSelector } from "../../../store/feature/authSlice";
-import { get_orders } from "../../../store/feature/orderSlice";
-import { options } from "../../Shared/Constant/Status";
+import { useRouter } from 'next/dist/client/router';
+import React from 'react';
+import { useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
+import { authSelector } from '../../../store/feature/authSlice';
+import { get_orders } from '../../../store/feature/orderSlice';
+import { options } from '../../Shared/Constant/Status';
 var slugify = require('slugify');
 
 const OrdersFilter = () => {
-	const dispatch = useDispatch();
-	const { auth_key } = useSelector(authSelector);
-	const router = useRouter();
-	const changeFilter = (e) => {
+  const dispatch = useDispatch();
+  const { auth_key } = useSelector(authSelector);
+  const router = useRouter();
+  const changeFilter = (e) => {
     const separate = e.target.value.split('-');
 
     if (separate[0] === '0') {
@@ -24,23 +23,21 @@ const OrdersFilter = () => {
     } else {
       router.push({
         query: {
-        order_status: slugify(`${separate[1]}`),
+          order_status: slugify(`${separate[1]}`),
           page: router.query.page,
         },
       });
     }
   };
-	return (
-		<div>
-			<label className="flex justify-center items-center ">
-				<span className="text-[#77869E]   text-sm sm:text-lg mr-4">
-					Filter by :
-				</span>
-				<select
-					onChange={(e) =>
-						changeFilter(e)
-					}
-					className="
+  return (
+    <div>
+      <label className="flex justify-center items-center ">
+        <span className="text-[#77869E]   text-sm sm:text-lg mr-4">
+          Filter by :
+        </span>
+        <select
+          onChange={(e) => changeFilter(e)}
+          className="
                     block
                       w-[150px] sm:w-[250px]
                     mt-1
@@ -49,9 +46,9 @@ const OrdersFilter = () => {
                     border-transparent
                     focus:border-primary focus:ring focus:ring-primary focus:ring-opacity-50
                   "
-				>
-					{options?.map((item) => {
-						return (
+        >
+          {options?.map((item) => {
+            return (
               <option
                 selected={
                   router.query.order_status === slugify(item.label)
@@ -64,11 +61,11 @@ const OrdersFilter = () => {
                 {item.label}
               </option>
             );
-					})}
-				</select>
-			</label>
-		</div>
-	);
+          })}
+        </select>
+      </label>
+    </div>
+  );
 };
 
 export default OrdersFilter;

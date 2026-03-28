@@ -16,7 +16,6 @@ import PopUp from '../../Shared/PopUp/PopUp';
 import OutsideClickHandler from 'react-outside-click-handler';
 import { create_store_click } from './createButton';
 import { useRouter } from 'next/dist/client/router';
-import { route } from 'next/dist/server/router';
 
 const CustomCreateStoreForm = ({ accounts_configs }) => {
   const [imagePath, setImagePath] = useState(null);

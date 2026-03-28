@@ -67,7 +67,7 @@ const EditVariantsPart = () => {
   });
 
   const EditVariantClick = () => {
-    const check = my_account_listing_details.variants?.find(
+    const check = my_account_listing_details?.variants?.find(
       (item) =>
         item.variant_values[0].variant_type_id ===
           variantsObject.variant_type &&
@@ -110,7 +110,7 @@ const EditVariantsPart = () => {
   };
 
   const addVariantClick = () => {
-    const check = my_account_listing_details.variants?.find(
+    const check = my_account_listing_details?.variants?.find(
       (item) =>
         item.variant_values[0].variant_type_id ===
           variantsObject.variant_type &&

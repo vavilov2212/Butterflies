@@ -17,21 +17,21 @@ const MainBox = ({ listing_details, rating_data, like }) => {
       <div className=" w-5/6 ">
         {listings_configs?.enable_stock && (
           <p className=" text-sm text-primary font-medium">
-            {constant.stock_text(MARKETPLACE_MODULES, listing_details.stock)}
+            {constant.stock_text(MARKETPLACE_MODULES, listing_details?.stock)}
           </p>
         )}
         <h4 className=" mt-[9px] h4 text-primary font-medium ">
-          {listing_details.title}
+          {listing_details?.title}
         </h4>
         <p className=" mt-1 flex items-center flex-wrap">
           <span className="text-default_gray text-base font-medium">
-            {listing_details.list_price.currency}
+            {listing_details?.list_price.currency}
           </span>
           <span className=" text-black text-xl font-medium ml-[8px]">
-            {listing_details.list_price.amount}
+            {listing_details?.list_price.amount}
           </span>
         </p>
-        {Number(rating_data.rating_average) > 0 && (
+        {rating_data && Number(rating_data.rating_average) > 0 && (
           <p className="flex justify-start items-center ">
             <svg
               width="14"
@@ -60,9 +60,9 @@ const MainBox = ({ listing_details, rating_data, like }) => {
       <div className=" absolute top-0 right-0 mt-6 mr-6">
         <button
           className=" h-[48px] w-[48px] relative cursor-pointer "
-          onClick={() => like(listing_details.id, listing_details.liked)}
+          onClick={() => like(listing_details?.id, listing_details?.liked)}
         >
-          {listing_details.liked ? (
+          {listing_details?.liked ? (
             <Image
               src={favorite}
               alt="follow button"

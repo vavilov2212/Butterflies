@@ -35,7 +35,7 @@ const EventCartItemBox = ({ listing_details, quantity, setQuantity }) => {
 
   const updateCartQuantity = (increase) => {
     let ItemQuantity = !variant_id
-      ? listing_details.stock
+      ? listing_details?.stock
       : selecte_varient_details[0].stock;
     if (increase) {
       if (quantity === ItemQuantity && listings_configs?.enable_stock) {
@@ -98,7 +98,7 @@ const EventCartItemBox = ({ listing_details, quantity, setQuantity }) => {
           )}
           <p className=" text-base text-black font-semibold mt-[2px]">
             {!variant_id
-              ? listing_details.title
+              ? listing_details?.title
               : selecte_varient_details[0].title}
           </p>
           {TYPE_CONSTANT.MARKETPLACE_FLAVOURS !== 2 && (
@@ -109,12 +109,12 @@ const EventCartItemBox = ({ listing_details, quantity, setQuantity }) => {
           <p className=" mt-[11px] text-default_gray text-xs font-medium flex flex-wrap items-center">
             <span className=" text-xs leading-6 font-medium text-default_gray mr-2">
               {!variant_id
-                ? listing_details.offer_price.currency
+                ? listing_details?.offer_price?.currency
                 : selecte_varient_details[0].offer_price.currency}
             </span>
             <span className="text-sm  ">
               {!variant_id
-                ? listing_details.offer_price.amount
+                ? listing_details?.offer_price?.amount
                 : selecte_varient_details[0].offer_price.amount}
             </span>
           </p>

@@ -114,78 +114,76 @@ const Notifications = () => {
                   {notifications?.map((nt, index) => {
                     if (nt.type == 1) {
                       return (
-                        <Link href={'a/my-store?page=1'}>
-                          <a
-                            key={Math.random()}
-                            className="px-4 py-3 w-full min-h-[60px] my-2  flex gap-3  items-start cursor-pointer"
-                            // onClick={() => router.push('a/my-store?page=1')}
-                          >
-                            <div className=" w-[36px] h-[36px]   sm:w-[56px]  sm:h-[56px] relative rounded-full overflow-hidden ">
-                              {nt?.account?.images.length > 0 && (
-                                <img
-                                  src={nt.account.images[0]}
-                                  className=" w-[36px] h-[36px]   sm:w-[56px]  sm:h-[56px] relative rounded-full overflow-hidden  object-cover"
-                                />
+                        (<Link
+                          href={'a/my-store?page=1'}
+                          key={Math.random()}
+                          // onClick={() => router.push('a/my-store?page=1')}
+                          className="px-4 py-3 w-full min-h-[60px] my-2  flex gap-3  items-start cursor-pointer">
+
+                          <div className=" w-[36px] h-[36px]   sm:w-[56px]  sm:h-[56px] relative rounded-full overflow-hidden ">
+                            {nt?.account?.images.length > 0 && (
+                              <img
+                                src={nt.account.images[0]}
+                                className=" w-[36px] h-[36px]   sm:w-[56px]  sm:h-[56px] relative rounded-full overflow-hidden  object-cover"
+                              />
+                            )}
+                          </div>
+                          <div>
+                            <h2 className=" text-sm font-semibold text-[#050505]">
+                              {account_follow_notification_text(
+                                nt?.user?.first_name
                               )}
-                            </div>
-                            <div>
-                              <h2 className=" text-sm font-semibold text-[#050505]">
-                                {account_follow_notification_text(
-                                  nt?.user?.first_name
-                                )}
-                              </h2>
-                              <p className="text-sm font-medium text-primary mt-1">
-                                {changeDateFormat(
-                                  nt.created_at,
-                                  'DD-MM-YYYY, h:mm:ss a'
-                                )}
-                              </p>
-                            </div>
-                          </a>
-                        </Link>
+                            </h2>
+                            <p className="text-sm font-medium text-primary mt-1">
+                              {changeDateFormat(
+                                nt.created_at,
+                                'DD-MM-YYYY, h:mm:ss a'
+                              )}
+                            </p>
+                          </div>
+
+                        </Link>)
                       );
                     }
                     if (nt.type == 2) {
                       return (
-                        <Link
+                        (<Link
                           href={`/l/${
                             nt?.listing?.id
                           }-${nt?.listing?.title.replace(/\W/g, '+')}`}
-                        >
-                          <a
-                            key={Math.random()}
-                            className="px-4 py-3 w-full min-h-[60px] my-2  flex gap-3  items-start cursor-pointer"
-                            // onClick={() =>
-                            //   router.push(
-                            //     `/l/${
-                            //       nt?.listing?.id
-                            //     }-${nt?.listing?.title.replace(/\W/g, '+')}`
-                            //   )
-                            // }
-                          >
-                            <div className=" w-[36px] h-[36px]   sm:w-[56px]  sm:h-[56px] relative rounded-full overflow-hidden ">
-                              {nt?.listing?.images.length > 0 && (
-                                <img
-                                  src={nt.listing.images[0]}
-                                  className=" w-[36px] h-[36px]   sm:w-[56px]  sm:h-[56px] relative rounded-full overflow-hidden  object-cover"
-                                />
+                          key={Math.random()}
+                          // onClick={() =>
+                          //   router.push(
+                          //     `/l/${
+                          //       nt?.listing?.id
+                          //     }-${nt?.listing?.title.replace(/\W/g, '+')}`
+                          //   )
+                          // }
+                          className="px-4 py-3 w-full min-h-[60px] my-2  flex gap-3  items-start cursor-pointer">
+
+                          <div className=" w-[36px] h-[36px]   sm:w-[56px]  sm:h-[56px] relative rounded-full overflow-hidden ">
+                            {nt?.listing?.images.length > 0 && (
+                              <img
+                                src={nt.listing.images[0]}
+                                className=" w-[36px] h-[36px]   sm:w-[56px]  sm:h-[56px] relative rounded-full overflow-hidden  object-cover"
+                              />
+                            )}
+                          </div>
+                          <div>
+                            <h2 className=" text-sm font-semibold text-[#050505]">
+                              {listing_like_notification_text(
+                                nt?.user?.first_name
                               )}
-                            </div>
-                            <div>
-                              <h2 className=" text-sm font-semibold text-[#050505]">
-                                {listing_like_notification_text(
-                                  nt?.user?.first_name
-                                )}
-                              </h2>
-                              <p className="text-sm font-medium text-primary mt-1">
-                                {changeDateFormat(
-                                  nt.created_at,
-                                  'DD-MM-YYYY, h:mm:ss a'
-                                )}
-                              </p>
-                            </div>
-                          </a>
-                        </Link>
+                            </h2>
+                            <p className="text-sm font-medium text-primary mt-1">
+                              {changeDateFormat(
+                                nt.created_at,
+                                'DD-MM-YYYY, h:mm:ss a'
+                              )}
+                            </p>
+                          </div>
+
+                        </Link>)
                       );
                     }
 
@@ -195,67 +193,65 @@ const Notifications = () => {
                         nt?.metadata.account_id == my_stores[0].id
                       ) {
                         return (
-                          <Link
+                          (<Link
                             href={`/a/orders/${nt?.reference_id}?store_id=${my_stores[0].id}`}
-                          >
-                            <a
-                              key={Math.random()}
-                              className="px-4 py-3 w-full min-h-[60px] my-2  flex gap-3  items-start cursor-pointer"
-                              // onClick={() =>
-                              //   account_order_link(
-                              //     nt?.reference_id,
-                              //     my_stores[0].id
-                              //   )
-                              // }
-                            >
-                              <div className=" w-[36px] h-[36px]   sm:w-[56px]  sm:h-[56px] relative rounded-full overflow-hidden  flex justify-center  ">
-                                <p>{order_icon}</p>
-                              </div>
-                              <div>
-                                <h2 className=" text-sm font-semibold text-[#050505]">
-                                  {account_order_notification_text(
-                                    nt?.metadata?.order_status
-                                  )}
-                                </h2>
-                                <p className="text-sm font-medium text-primary mt-1">
-                                  {changeDateFormat(
-                                    nt.created_at,
-                                    'DD-MM-YYYY, h:mm:ss a'
-                                  )}
-                                </p>
-                              </div>
-                            </a>
-                          </Link>
+                            key={Math.random()}
+                            // onClick={() =>
+                            //   account_order_link(
+                            //     nt?.reference_id,
+                            //     my_stores[0].id
+                            //   )
+                            // }
+                            className="px-4 py-3 w-full min-h-[60px] my-2  flex gap-3  items-start cursor-pointer">
+
+                            <div className=" w-[36px] h-[36px]   sm:w-[56px]  sm:h-[56px] relative rounded-full overflow-hidden  flex justify-center  ">
+                              <p>{order_icon}</p>
+                            </div>
+                            <div>
+                              <h2 className=" text-sm font-semibold text-[#050505]">
+                                {account_order_notification_text(
+                                  nt?.metadata?.order_status
+                                )}
+                              </h2>
+                              <p className="text-sm font-medium text-primary mt-1">
+                                {changeDateFormat(
+                                  nt.created_at,
+                                  'DD-MM-YYYY, h:mm:ss a'
+                                )}
+                              </p>
+                            </div>
+
+                          </Link>)
                         );
                       } else if (
                         my_stores?.length == 0 ||
                         nt?.metadata.account_id != my_stores[0].id
                       ) {
                         return (
-                          <Link href={`/orders/${nt?.reference_id}`}>
-                            <a
-                              key={Math.random()}
-                              className="  px-4 py-3 w-full min-h-[60px] my-2  flex gap-3  items-start cursor-pointer"
-                              // onClick={() => order_link(nt?.reference_id)}
-                            >
-                              <div className=" w-[36px] h-[36px]   sm:w-[56px]  sm:h-[56px] relative rounded-full overflow-hidden  flex justify-center  ">
-                                <p>{order_icon}</p>
-                              </div>
-                              <div>
-                                <h2 className=" text-sm font-semibold text-[#050505]">
-                                  {order_notification_text(
-                                    nt?.metadata?.order_status
-                                  )}
-                                </h2>
-                                <p className="text-sm font-medium text-primary mt-1">
-                                  {changeDateFormat(
-                                    nt.created_at,
-                                    'DD-MM-YYYY, h:mm:ss a'
-                                  )}
-                                </p>
-                              </div>
-                            </a>
-                          </Link>
+                          (<Link
+                            href={`/orders/${nt?.reference_id}`}
+                            key={Math.random()}
+                            // onClick={() => order_link(nt?.reference_id)}
+                            className="  px-4 py-3 w-full min-h-[60px] my-2  flex gap-3  items-start cursor-pointer">
+
+                            <div className=" w-[36px] h-[36px]   sm:w-[56px]  sm:h-[56px] relative rounded-full overflow-hidden  flex justify-center  ">
+                              <p>{order_icon}</p>
+                            </div>
+                            <div>
+                              <h2 className=" text-sm font-semibold text-[#050505]">
+                                {order_notification_text(
+                                  nt?.metadata?.order_status
+                                )}
+                              </h2>
+                              <p className="text-sm font-medium text-primary mt-1">
+                                {changeDateFormat(
+                                  nt.created_at,
+                                  'DD-MM-YYYY, h:mm:ss a'
+                                )}
+                              </p>
+                            </div>
+
+                          </Link>)
                         );
                       }
                     }

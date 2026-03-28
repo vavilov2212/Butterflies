@@ -37,7 +37,7 @@ const Schedule = ({ listing_details, schedules }) => {
     if (auth_key && selectedDate) {
       axios
         .post('/api/schedules', {
-          id: `${listing_details.id}`,
+          id: `${listing_details?.id}`,
           bodyParam: { days: 30, start_at: selectedDate },
         })
         .then((res) => {

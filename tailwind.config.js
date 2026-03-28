@@ -8,7 +8,7 @@ module.exports = {
     './components/**/*.{js,ts,jsx,tsx}',
     './themes/**/*.{js,ts,jsx,tsx}',
   ],
-  darkMode: false, // or 'media' or 'class'
+  darkMode: true, // or 'media' or 'class'
   corePlugins: {
     blur: false,
   },

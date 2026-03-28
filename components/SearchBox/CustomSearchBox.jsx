@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/dist/client/router';
-import { route } from 'next/dist/server/router';
 import OutsideClickHandler from 'react-outside-click-handler';
 
 const CustomSearchBox = () => {

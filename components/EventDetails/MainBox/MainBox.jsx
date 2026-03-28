@@ -10,17 +10,17 @@ const MainBox = ({ listing_details, rating_data, like }) => {
     <div className=" w-full  min-h-[250px] bg-white rounded  p-[25px] relative">
       <div className=" w-5/6 ">
         <p className=" text-sm text-primary font-medium">
-          Only {listing_details.stock} products in stock
+          Only {listing_details?.stock} products in stock
         </p>
         <h2 className=" mt-[9px] text-[30px] text-primary font-medium ">
-          {listing_details.title}
+          {listing_details?.title}
         </h2>
         <p className=" mt-1 flex items-center flex-wrap">
           <span className="text-default_gray text-base font-medium">
-            {listing_details.list_price.currency}
+            {listing_details?.list_price.currency}
           </span>
           <span className=" text-black text-xl font-medium ml-[6px]">
-            {listing_details.list_price.amount}
+            {listing_details?.list_price.amount}
           </span>
         </p>
         <p className="flex justify-start items-center ">
@@ -50,9 +50,9 @@ const MainBox = ({ listing_details, rating_data, like }) => {
       <div className=" absolute top-0 right-0 mt-6 mr-6">
         <button
           className=" h-[48px] w-[48px] relative cursor-pointer "
-          onClick={() => like(listing_details.id, listing_details.liked)}
+          onClick={() => like(listing_details?.id, listing_details?.liked)}
         >
-          {listing_details.liked ? (
+          {listing_details?.liked ? (
             <Image
               src={favorite}
               alt="follow button"

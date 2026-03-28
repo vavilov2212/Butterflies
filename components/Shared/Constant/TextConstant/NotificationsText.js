@@ -1,5 +1,4 @@
- 
-module.exports = {
+export default {
   account_follow_notification_text: (name) => {
     return `${name} following your account`;
   },

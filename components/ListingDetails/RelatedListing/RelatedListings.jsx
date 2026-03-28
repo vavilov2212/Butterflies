@@ -67,7 +67,7 @@ const RelatedListings = ({listing_details}) => {
               params: {
                 page: 1,
                 per_page: 30,
-                id: listing_details.id,
+                id: listing_details?.id,
               },
             })
             .then((res) => {
@@ -78,59 +78,26 @@ const RelatedListings = ({listing_details}) => {
     }
   };
 
-  return (
-    <>
-      {related_listings !== null ? (
-        related_listings?.length > 0 && (
-          <div className="w-full h-[400px] p-[19px] bg-[#FFFFFF] rounded-md shadow-c-sm">
-            <div className=" flex justify-between items-center">
-              <p className=" caption font-semibold  text-[#222222] ">
-                You may also like
-              </p>
-              <Link
-                href={{
-                  pathname: `/l/similar/${listing_details?.id}`,
-                  query: { page: 1 },
-                }}
-              >
-                <a className="  px-8 py-2 flex  justify-center items-center  bg-primary text-[14px] text-[#FEFEFE]  rounded">
-                  See All
-                </a>
-              </Link>
-            </div>
-            <div className="mt-8 ">
-              <Swiper
-                slidesPerView={'auto'}
-                slidesPerGroup={1}
-                spaceBetween={16}
-                loop={false}
-                navigation={false}
-                style={{ paddingBottom: '20px' }}
-              >
-                {related_listings?.map((item) => {
-                  return (
-                    <SwiperSlide
-                      className=" w-[190px] h-[284px]  shadow-sm   rounded mr-4 overflow-hidden"
-                      key={Math.random() * 3000000}
-                      style={{
-                        width: '190px',
-                      }}
-                    >
-                      <ListingCard item={item} like={like} />
-                    </SwiperSlide>
-                  );
-                })}
-              </Swiper>
-            </div>
+  return <>
+    {related_listings !== null ? (
+      related_listings?.length > 0 && (
+        <div className="w-full h-[400px] p-[19px] bg-[#FFFFFF] rounded-md shadow-c-sm">
+          <div className=" flex justify-between items-center">
+            <p className=" caption font-semibold  text-[#222222] ">
+              You may also like
+            </p>
+            <Link
+              href={{
+                pathname: `/l/similar/${listing_details?.id}`,
+                query: { page: 1 },
+              }}
+              className="  px-8 py-2 flex  justify-center items-center  bg-primary text-[14px] text-[#FEFEFE]  rounded">
+
+                See All
+
+            </Link>
           </div>
-        )
-      ) : (
-        <div className="border bg-[#3B3269] bg-opacity-[10%] shadow rounded-md p-4   w-full mx-auto overflow-hidden">
-          <div className="flex  justify-between">
-            <div className="h-8 bg-[#3B3269] bg-opacity-[20%] rounded  w-28"></div>
-            <div className="h-8 bg-[#3B3269] bg-opacity-[20%] rounded w-28"></div>
-          </div>
-          <div className="animate-pulse mt-4 flex space-x-4">
+          <div className="mt-8 ">
             <Swiper
               slidesPerView={'auto'}
               slidesPerGroup={1}
@@ -139,40 +106,71 @@ const RelatedListings = ({listing_details}) => {
               navigation={false}
               style={{ paddingBottom: '20px' }}
             >
-              <SwiperSlide
-                style={{
-                  width: '190px',
-                }}
-              >
-                <div className="w-[190px] h-[220px] bg-[#3B3269] bg-opacity-[20%] rounded  "></div>
-              </SwiperSlide>
-              <SwiperSlide
-                style={{
-                  width: '190px',
-                }}
-              >
-                <div className="w-[190px] h-[220px] bg-[#3B3269] bg-opacity-[20%] rounded  "></div>
-              </SwiperSlide>
-              <SwiperSlide
-                style={{
-                  width: '190px',
-                }}
-              >
-                <div className="w-[190px] h-[220px] bg-[#3B3269] bg-opacity-[20%] rounded  "></div>
-              </SwiperSlide>
-              <SwiperSlide
-                style={{
-                  width: '190px',
-                }}
-              >
-                <div className="w-[190px] h-[220px] bg-[#3B3269] bg-opacity-[20%] rounded  "></div>
-              </SwiperSlide>
+              {related_listings?.map((item) => {
+                return (
+                  <SwiperSlide
+                    className=" w-[190px] h-[284px]  shadow-sm   rounded mr-4 overflow-hidden"
+                    key={Math.random() * 3000000}
+                    style={{
+                      width: '190px',
+                    }}
+                  >
+                    <ListingCard item={item} like={like} />
+                  </SwiperSlide>
+                );
+              })}
             </Swiper>
           </div>
         </div>
-      )}
-    </>
-  );
+      )
+    ) : (
+      <div className="border bg-[#3B3269] bg-opacity-[10%] shadow rounded-md p-4   w-full mx-auto overflow-hidden">
+        <div className="flex  justify-between">
+          <div className="h-8 bg-[#3B3269] bg-opacity-[20%] rounded  w-28"></div>
+          <div className="h-8 bg-[#3B3269] bg-opacity-[20%] rounded w-28"></div>
+        </div>
+        <div className="animate-pulse mt-4 flex space-x-4">
+          <Swiper
+            slidesPerView={'auto'}
+            slidesPerGroup={1}
+            spaceBetween={16}
+            loop={false}
+            navigation={false}
+            style={{ paddingBottom: '20px' }}
+          >
+            <SwiperSlide
+              style={{
+                width: '190px',
+              }}
+            >
+              <div className="w-[190px] h-[220px] bg-[#3B3269] bg-opacity-[20%] rounded  "></div>
+            </SwiperSlide>
+            <SwiperSlide
+              style={{
+                width: '190px',
+              }}
+            >
+              <div className="w-[190px] h-[220px] bg-[#3B3269] bg-opacity-[20%] rounded  "></div>
+            </SwiperSlide>
+            <SwiperSlide
+              style={{
+                width: '190px',
+              }}
+            >
+              <div className="w-[190px] h-[220px] bg-[#3B3269] bg-opacity-[20%] rounded  "></div>
+            </SwiperSlide>
+            <SwiperSlide
+              style={{
+                width: '190px',
+              }}
+            >
+              <div className="w-[190px] h-[220px] bg-[#3B3269] bg-opacity-[20%] rounded  "></div>
+            </SwiperSlide>
+          </Swiper>
+        </div>
+      </div>
+    )}
+  </>;
 };
 
 export default RelatedListings;

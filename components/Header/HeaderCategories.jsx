@@ -72,25 +72,24 @@ const HeaderCategories = () => {
                 query,
               }}
               passHref
-            >
-              <a className="block">
-                <p
-                  className={[
-                    ' min-h-[44px] px-3 flex justify-center items-center cursor-pointer transition duration-300 hover:text-primary ',
-                    router?.query?.name === item.name.replace(/\s/g, '-')
-                      ? 'text-primary'
-                      : '',
-                  ].join(' ')}
-                >
-                  {item.name}
+              className="block"
+              legacyBehavior>
+              <p
+                className={[
+                  ' min-h-[44px] px-3 flex justify-center items-center cursor-pointer transition duration-300 hover:text-primary ',
+                  router?.query?.name === item.name.replace(/\s/g, '-')
+                    ? 'text-primary'
+                    : '',
+                ].join(' ')}
+              >
+                {item.name}
 
-                  {/* {item.name === 'More'
-                    ? item.name
-                    : item.name.length > 12
-                    ? item.name.substring(0, 11)+'.'
-                    : item.name} */}
-                </p>
-              </a>
+                {/* {item.name === 'More'
+                  ? item.name
+                  : item.name.length > 12
+                  ? item.name.substring(0, 11)+'.'
+                  : item.name} */}
+              </p>
             </Link>
           );
         })}

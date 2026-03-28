@@ -1,6 +1,5 @@
 /* eslint-disable @typescript-eslint/no-var-requires */
 import { Router, useRouter } from 'next/dist/client/router';
-import { route } from 'next/dist/server/router';
 import React from 'react';
 import { useSelector } from 'react-redux';
 import { useDispatch } from 'react-redux';
@@ -16,9 +15,8 @@ const OrdersFilter = () => {
   const accountId = router.query.store_id;
 
   const changeFilter = (e) => {
-     const separate = e.target.value.split('-');
+    const separate = e.target.value.split('-');
 
- 
     if (separate[0] === '0') {
       router.push({
         pathname: '/a/orders',
@@ -26,7 +24,7 @@ const OrdersFilter = () => {
       });
     } else {
       router.push({
-         query: {
+        query: {
           store_id: accountId,
           order_status: slugify(`${separate[1]}`),
           page: router.query.page,

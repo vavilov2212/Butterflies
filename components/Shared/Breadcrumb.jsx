@@ -11,7 +11,7 @@ const Breadcrumb = ({ lists }) => {
           {lists?.map((list, index, array) => {
             console.log(array);
             return index !== Number(array?.length - 1) ? (
-              <Link href={list.link} key={index}>
+              <Link href={list.link} key={index} legacyBehavior>
                 <li className="flex items-center cursor-pointer">
                   <a
                     className="text-gray-500 hover:text-primary"

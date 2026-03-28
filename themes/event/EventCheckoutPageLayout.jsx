@@ -139,7 +139,7 @@ const EventCheckoutPageLayout = () => {
     }
 
     let checkout_data;
-    if (listing_details.schedules.length > 0) {
+    if (listing_details?.schedules.length > 0) {
       checkout_data = {
         payment_method_id: paymentMethod.id,
         quantity: quantity,
